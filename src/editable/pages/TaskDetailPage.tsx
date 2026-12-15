@@ -151,10 +151,6 @@ function ArticleDetail({ task, post, related, comments }: { task: TaskKey; post:
           <p className="mt-8 text-sm font-bold uppercase text-[#12366f]">{category}</p>
           <h1 className="mt-4 max-w-5xl text-4xl font-extrabold leading-tight tracking-[-0.035em] text-[#26313f] lg:text-5xl">{post.title}</h1>
           {summaryText(post) ? <p className="mt-6 max-w-3xl text-xl leading-8 text-[#4b5563]">{summaryText(post)}</p> : null}
-          <div className="mt-6 flex flex-wrap items-center gap-4 text-sm text-[#667085]">
-            <span>Provided by {author}</span>
-            {published ? <time>{published}</time> : null}
-          </div>
         </div>
       </header>
 
@@ -203,7 +199,6 @@ function ArticleDetail({ task, post, related, comments }: { task: TaskKey; post:
                 {picks.map((item) => (
                   <Link key={item.id || item.slug} href={buildPostUrl(task, item.slug)} className="group">
                     <h3 className="text-lg font-medium leading-tight text-black group-hover:text-[var(--slot4-accent-fill)]">{item.title}</h3>
-                    {item.publishedAt ? <p className="mt-4 text-sm text-[#8a969d]">{new Date(item.publishedAt).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })}</p> : null}
                   </Link>
                 ))}
               </div>
@@ -224,11 +219,6 @@ function ArticleDetail({ task, post, related, comments }: { task: TaskKey; post:
 
           <div className="mt-8 border border-[#d7d7d7] p-5">
             <h2 className="text-xl font-extrabold text-[#26313f]">Release Details</h2>
-            <div className="mt-5 grid gap-3 text-sm text-[#4b5563]">
-              <p><strong className="text-[#26313f]">Category:</strong> {category}</p>
-              {published ? <p><strong className="text-[#26313f]">Published:</strong> {published}</p> : null}
-              <p><strong className="text-[#26313f]">Source:</strong> {author}</p>
-            </div>
           </div>
 
           <SidebarSimpleList title="Recent Posts" posts={sidebarPosts.slice(0, 5)} task={task} large />
@@ -268,7 +258,6 @@ function SidebarSimpleList({ title, posts, task, large = false, dated = false }:
         {posts.map((item) => (
           <Link key={item.id || item.slug} href={buildPostUrl(task, item.slug)} className="group block">
             <h3 className="text-lg font-normal leading-7 text-[#18212b] group-hover:text-[var(--slot4-accent-fill)]">{item.title}</h3>
-            {dated && item.publishedAt ? <p className="mt-3 text-sm text-[#8a969d]">{new Date(item.publishedAt).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })}</p> : null}
           </Link>
         ))}
       </div>
@@ -512,7 +501,6 @@ function RelatedPanel({ task, post, related, compact = false }: { task: TaskKey;
           <div className="mt-4 grid gap-3 text-sm font-bold opacity-75">
             <p className="inline-flex items-center gap-2"><Tag className="h-4 w-4" /> Task: {taskConfig?.label || task}</p>
             <p className="inline-flex items-center gap-2"><CheckCircle2 className="h-4 w-4" /> Site: {SITE_CONFIG.name}</p>
-            {post.publishedAt ? <p>Published: {new Date(post.publishedAt).toLocaleDateString()}</p> : null}
           </div>
         </div>
       ) : null}

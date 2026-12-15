@@ -24,10 +24,6 @@ const reasons = [
 
 const sectors = ['News in Focus', 'Auto & Transportation', 'Consumer Products & Retail', 'Energy', 'Entertainment', 'Financial Services & Investing', 'General Business', 'Health', 'People & Culture', 'Policy & Public Interest', 'Sports']
 
-function formattedDate(post?: SitePost) {
-  return post?.publishedAt ? new Date(post.publishedAt).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }).toUpperCase() : 'JUN 19, 2026'
-}
-
 export function EditableHomeHero(_props: HomeSectionProps) {
   return (
     <section>
@@ -116,7 +112,6 @@ export function EditableTimeCollections({ primaryTask, primaryRoute, posts }: Ho
           <div className="border border-[#d7d7d7] p-7">
             <img src={getEditablePostImage(lead)} alt={lead.title} className="aspect-[16/9] w-full object-cover" />
           </div>
-          <p className="mt-7 text-sm uppercase text-[#26313f]">{formattedDate(lead)}, 07:04 ET</p>
           <h3 className="mt-2 text-xl font-extrabold uppercase text-[#26313f] group-hover:text-[#12366f]">{lead.title}</h3>
           <p className="mt-4 line-clamp-4 text-base leading-6 text-[#101827]">{getEditableExcerpt(lead, 230)}</p>
         </Link>
@@ -125,7 +120,6 @@ export function EditableTimeCollections({ primaryTask, primaryRoute, posts }: Ho
             <Link key={post.id || post.slug} href={postHref(primaryTask, post, primaryRoute)} className="group grid gap-6 sm:grid-cols-[165px_1fr]">
               <img src={getEditablePostImage(post)} alt={post.title} className="aspect-[16/9] w-full border border-[#d7d7d7] object-cover p-1" />
               <div>
-                <p className="text-sm uppercase text-[#26313f]">{formattedDate(post)}, 09:00 ET</p>
                 <h3 className="mt-2 text-lg font-extrabold leading-6 text-[#26313f] group-hover:text-[#12366f]">{post.title}</h3>
                 <p className="mt-4 line-clamp-2 text-sm leading-6 text-[#4b5563]">{getEditableExcerpt(post, 120)}</p>
               </div>

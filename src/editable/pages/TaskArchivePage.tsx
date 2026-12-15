@@ -229,7 +229,6 @@ function EditorialArchive({
                 <div className="border border-[#d7d7d7] p-7">
                   <img src={getImage(lead)} alt="" className="aspect-[16/9] w-full object-cover transition duration-500 group-hover:scale-[1.02]" />
                 </div>
-                <p className="mt-7 text-sm uppercase text-[#26313f]">{lead.publishedAt ? new Date(lead.publishedAt).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }).toUpperCase() : 'JUN 19, 2026'}, 07:04 ET</p>
                 <h3 className="mt-2 text-xl font-extrabold uppercase text-[#26313f] group-hover:text-[#12366f]">{lead.title}</h3>
                 <p className="mt-4 line-clamp-4 text-base leading-6 text-[#101827]">{getSummary(lead)}</p>
               </Link>
@@ -238,7 +237,6 @@ function EditorialArchive({
                   <Link key={post.id || post.slug} href={`${basePath}/${post.slug}`} className="group grid gap-6 sm:grid-cols-[165px_1fr]">
                     <img src={getImage(post)} alt="" className="aspect-[16/9] w-full border border-[#d7d7d7] object-cover p-1" />
                     <div>
-                      <p className="text-sm uppercase text-[#26313f]">{post.publishedAt ? new Date(post.publishedAt).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }).toUpperCase() : 'JUN 19, 2026'}, 09:00 ET</p>
                       <h3 className="mt-2 text-lg font-extrabold leading-6 text-[#26313f] group-hover:text-[#12366f]">{post.title}</h3>
                       <p className="mt-4 line-clamp-2 text-sm leading-6 text-[#4b5563]">{getSummary(post)}</p>
                     </div>
